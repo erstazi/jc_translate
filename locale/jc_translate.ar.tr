@@ -48,5 +48,5 @@ Enable or disable AFK status.=تفعيل أو تعطيل حالة عدم الت�
 Your AFK status is now enabled.=تم تفعيل حالة عدم تواجدك الآن.
 Your AFK status is now disabled.=تم تعطيل حالة عدم تواجدك الآن.
 Usage: /afk on [message] | /afk off=الاستخدام: /afk on [رسالة] | /afk off
-Hello, @1! @2 is away from the keyboard right now. This is an automated message.=مرحباً @1! @2 بعيد عن لوحة المفاتيح حالياً. هذه رسالة تلقائية.
+Hello, @1! I am away from the keyboard right now. This is an automated message.=مرحباً @1! أنا بعيد عن لوحة المفاتيح حالياً. هذه رسالة تلقائية.
 I am away from the keyboard right now. This is an automated message.=أنا بعيد عن لوحة المفاتيح حالياً. هذه رسالة تلقائية.

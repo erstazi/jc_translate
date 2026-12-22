@@ -48,5 +48,5 @@ Enable or disable AFK status.=자리 비움(AFК) 상태를 활성화하거나 �
 Your AFK status is now enabled.=자리 비움 상태가 활성화되었습니다.
 Your AFK status is now disabled.=자리 비움 상태가 비활성화되었습니다.
 Usage: /afk on [message] | /afk off=사용법: /afk on [메시지] | /afk off
-Hello, @1! @2 is away from the keyboard right now. This is an automated message.=안녕하세요, @1님! @2님은 현재 자리를 비웠습니다. 이 메시지는 자동으로 전송되었습니다.
+Hello, @1! I am away from the keyboard right now. This is an automated message.=안녕하세요, @1님! 저는 현재 자리를 비웠습니다. 이 메시지는 자동으로 전송되었습니다.
 I am away from the keyboard right now. This is an automated message.=현재 자리를 비웠습니다. 이 메시지는 자동으로 전송되었습니다.

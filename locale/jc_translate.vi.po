@@ -202,8 +202,8 @@ msgid "Usage: /afk on [message] | /afk off"
 msgstr "Cách dùng: /afk on [tin nhắn] | /afk off"
 
 #: afk.lua
-msgid "Hello, @1! @2 is away from the keyboard right now. This is an automated message."
-msgstr "Xin chào, @1! @2 hiện không ở bên bàn phím. Đây là tin nhắn tự động."
+msgid "Hello, @1! I am away from the keyboard right now. This is an automated message."
+msgstr "Xin chào, @1! Hiện tại tôi không ở bên bàn phím. Đây là tin nhắn tự động."
 
 #: afk.lua
 msgid "I am away from the keyboard right now. This is an automated message."

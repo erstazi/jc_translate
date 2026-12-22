@@ -12,6 +12,23 @@ local function save_players()
   storage:set_string("afk_players", core.serialize(afk_players))
 end
 
+local function get_afk_data(name)
+  local entry = afk_players[name]
+
+  -- Migrate entries saved by the previous string-only format.
+  if type(entry) == "string" then
+    entry = {message = entry, language = "en"}
+    afk_players[name] = entry
+    save_players()
+  end
+
+  if type(entry) ~= "table" then
+    return "", "en"
+  end
+
+  return entry.message or "", entry.language or "en"
+end
+
 local function contains_player_name(message, player_name)
   local lower_message = message:lower()
   local lower_name = player_name:lower()
@@ -35,47 +52,40 @@ local function contains_player_name(message, player_name)
   end
 end
 
-local function get_afk_message(name)
-  return afk_players[name] or ""
-end
+local function send_afk_message(recipient_name, afk_name, message, source_language, greeting)
+  local delay = math.random(3, 5)
+  core.after(delay, function()
+    local recipient = core.get_player_by_name(recipient_name)
+    if not recipient then return end
 
-local function send_afk_message(recipient_name, afk_name, message, greeting)
-  local recipient = core.get_player_by_name(recipient_name)
-  if not recipient then return end
+    local target_language = jc_translate.get_language(recipient)
+    local standard_message
 
-  local afk_player = core.get_player_by_name(afk_name)
-  local source_language = "en"
+    if greeting then
+      standard_message = S("Hello, @1! I am away from the keyboard right now. This is an automated message.", recipient_name)
+    else
+      standard_message = S("I am away from the keyboard right now. This is an automated message.")
+    end
 
-  if afk_player and jc_translate then
-    source_language = jc_translate.get_language(afk_player)
-  end
+    local function send_output(output)
+      local prefix = jc_translate.get_chat_prefix and jc_translate.get_chat_prefix(afk_name) or ""
+      core.chat_send_player(recipient_name, prefix .. "<" .. afk_name .. "> " .. output)
+    end
 
-  local target_language = jc_translate and jc_translate.get_language(recipient) or "en"
+    if message == "" then
+      send_output(standard_message)
+      return
+    end
 
-  local standard_message
+    if source_language == target_language or not jc_translate.is_enabled(recipient) then
+      send_output(standard_message .. " " .. message)
+      return
+    end
 
-  if greeting then
-    standard_message = S("Hello, @1! @2 is away from the keyboard right now. This is an automated message.", recipient_name, afk_name)
-  else
-    standard_message = S("I am away from the keyboard right now. This is an automated message.")
-  end
-
-  if message == "" then
-    core.chat_send_player(recipient_name, greeting and standard_message or core.colorize("#FFFF00", afk_name .. ": ") .. standard_message)
-    return
-  end
-
-  if source_language == target_language or not jc_translate then
-    local output = standard_message .. " " .. message
-    core.chat_send_player(recipient_name, greeting and output or core.colorize("#FFFF00", afk_name .. ": ") .. output)
-    return
-  end
-
-  jc_translate.translate(message, source_language, target_language, function(result)
-    if not core.get_player_by_name(recipient_name) then return end
-
-    local output = standard_message .. " " .. (result or message)
-    core.chat_send_player(recipient_name, greeting and output or core.colorize("#FFFF00", afk_name .. ": ") .. output)
+    jc_translate.translate(message, source_language, target_language, function(result)
+      if not core.get_player_by_name(recipient_name) then return end
+      send_output(standard_message .. " " .. (result or message))
+    end)
   end)
 end
 
@@ -89,7 +99,9 @@ core.register_chatcommand("afk", {
 
     if command == "on" then
       message = (message or ""):trim()
-      afk_players[name] = message
+      local player = core.get_player_by_name(name)
+      local language = player and jc_translate.get_language(player) or "en"
+      afk_players[name] = {message = message, language = language}
       save_players()
       mention_cooldowns[name] = nil
 
@@ -114,9 +126,10 @@ core.register_on_joinplayer(function(player)
   core.after(1, function()
     if not core.get_player_by_name(joining_name) then return end
 
-    for afk_name, message in pairs(afk_players) do
+    for afk_name in pairs(afk_players) do
       if afk_name ~= joining_name then
-        send_afk_message(joining_name, afk_name, message, true)
+        local message, source_language = get_afk_data(afk_name)
+        send_afk_message(joining_name, afk_name, message, source_language, true)
       end
     end
   end)
@@ -126,18 +139,19 @@ end)
 function jc_translate.handle_afk_chat(name, message)
   local now = core.get_gametime()
 
-  for afk_name, afk_message in pairs(afk_players) do
+  for afk_name in pairs(afk_players) do
     if afk_name ~= name and contains_player_name(message, afk_name) then
       local last_reply = mention_cooldowns[afk_name]
 
       if last_reply == nil or now - last_reply >= COOLDOWN then
         mention_cooldowns[afk_name] = now
+        local afk_message, source_language = get_afk_data(afk_name)
 
         for _, player in ipairs(core.get_connected_players()) do
           local recipient_name = player:get_player_name()
 
           if recipient_name ~= afk_name then
-            send_afk_message(recipient_name, afk_name, afk_message, false)
+            send_afk_message(recipient_name, afk_name, afk_message, source_language, false)
           end
         end
       end

@@ -48,5 +48,5 @@ Enable or disable AFK status.=Увімкнути або вимкнути ста�
 Your AFK status is now enabled.=Ваш статус AFK увімкнено.
 Your AFK status is now disabled.=Ваш статус AFK вимкнено.
 Usage: /afk on [message] | /afk off=Використання: /afk on [повідомлення] | /afk off
-Hello, @1! @2 is away from the keyboard right now. This is an automated message.=Привіт, @1! @2 зараз відійшов від клавіатури. Це автоматичне повідомлення.
+Hello, @1! I am away from the keyboard right now. This is an automated message.=Привіт, @1! Мене зараз немає біля клавіатури. Це автоматичне повідомлення.
 I am away from the keyboard right now. This is an automated message.=Мене зараз немає біля клавіатури. Це автоматичне повідомлення.

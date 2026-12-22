@@ -202,8 +202,8 @@ msgid "Usage: /afk on [message] | /afk off"
 msgstr "الاستخدام: /afk on [رسالة] | /afk off"
 
 #: afk.lua
-msgid "Hello, @1! @2 is away from the keyboard right now. This is an automated message."
-msgstr "مرحباً @1! @2 بعيد عن لوحة المفاتيح حالياً. هذه رسالة تلقائية."
+msgid "Hello, @1! I am away from the keyboard right now. This is an automated message."
+msgstr "مرحباً @1! أنا بعيد عن لوحة المفاتيح حالياً. هذه رسالة تلقائية."
 
 #: afk.lua
 msgid "I am away from the keyboard right now. This is an automated message."

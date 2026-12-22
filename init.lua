@@ -580,6 +580,9 @@ local function get_chat_prefix(name)
   return ""
 end
 
+-- Expose chat prefix for AFK messages.
+jc_translate.get_chat_prefix = get_chat_prefix
+
 ----------------------------------------------------------------
 -- Escape any XML/HTML entered in from chat
 ----------------------------------------------------------------

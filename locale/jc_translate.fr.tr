@@ -48,5 +48,5 @@ Enable or disable AFK status.=Activer ou désactiver le statut AFK.
 Your AFK status is now enabled.=Votre statut AFK est maintenant activé.
 Your AFK status is now disabled.=Votre statut AFK est maintenant désactivé.
 Usage: /afk on [message] | /afk off=Utilisation : /afk on [message] | /afk off
-Hello, @1! @2 is away from the keyboard right now. This is an automated message.=Bonjour, @1 ! @2 est actuellement absent du clavier. Ceci est un message automatique.
+Hello, @1! I am away from the keyboard right now. This is an automated message.=Bonjour, @1 ! Je suis actuellement absent du clavier. Ceci est un message automatique.
 I am away from the keyboard right now. This is an automated message.=Je suis actuellement absent du clavier. Ceci est un message automatique.

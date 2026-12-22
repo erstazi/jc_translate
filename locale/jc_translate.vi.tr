@@ -48,5 +48,5 @@ Enable or disable AFK status.=Bật hoặc tắt trạng thái AFK.
 Your AFK status is now enabled.=Trạng thái AFK của bạn đã được bật.
 Your AFK status is now disabled.=Trạng thái AFK của bạn đã được tắt.
 Usage: /afk on [message] | /afk off=Cách dùng: /afk on [tin nhắn] | /afk off
-Hello, @1! @2 is away from the keyboard right now. This is an automated message.=Xin chào, @1! @2 hiện không ở bên bàn phím. Đây là tin nhắn tự động.
+Hello, @1! I am away from the keyboard right now. This is an automated message.=Xin chào, @1! Hiện tại tôi không ở bên bàn phím. Đây là tin nhắn tự động.
 I am away from the keyboard right now. This is an automated message.=Hiện tại tôi không ở bên bàn phím. Đây là tin nhắn tự động.

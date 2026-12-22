@@ -48,5 +48,5 @@ Enable or disable AFK status.=啟用或停用 AFK 狀態。
 Your AFK status is now enabled.=你的 AFK 狀態現已啟用。
 Your AFK status is now disabled.=你的 AFK 狀態現已停用。
 Usage: /afk on [message] | /afk off=用法：/afk on [訊息] | /afk off
-Hello, @1! @2 is away from the keyboard right now. This is an automated message.=你好，@1！@2 目前不在鍵盤旁。這是一則自動訊息。
+Hello, @1! I am away from the keyboard right now. This is an automated message.=你好，@1！我目前不在鍵盤旁。這是一則自動訊息。
 I am away from the keyboard right now. This is an automated message.=我目前不在鍵盤旁。這是一則自動訊息。
