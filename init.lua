@@ -1,3 +1,4 @@
+-- init.lua
 local modname = core.get_current_modname()
 local S = core.get_translator(core.get_current_modname())
 local modpath = core.get_modpath(core.get_current_modname())
@@ -893,6 +894,11 @@ core.register_on_chat_message(function(name, message)
   -- Log the original message exactly as typed.
   core.log("action", "CHAT: " .. prefix_text .. "<" .. name .. "> " .. message)
 
+  -- Check for AFK player mentions.
+  if jc_translate.handle_afk_chat then
+    jc_translate.handle_afk_chat(name, message)
+  end
+
   -- Send the original message immediately to players
   -- who have translations disabled.
   for recipient_name, recipient in pairs(recipients) do
@@ -1085,3 +1091,5 @@ core.register_chatcommand("cmsg", {
     return true, S("Message sent.")
   end,
 })
+
+dofile(core.get_modpath(modname) .. "/afk.lua")

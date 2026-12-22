@@ -184,3 +184,28 @@ msgstr "阿拉伯语"
 #: init.lua
 msgid "Hungarian"
 msgstr "匈牙利语"
+
+#: afk.lua
+msgid "Enable or disable AFK status."
+msgstr "啟用或停用 AFK 狀態。"
+
+#: afk.lua
+msgid "Your AFK status is now enabled."
+msgstr "你的 AFK 狀態現已啟用。"
+
+#: afk.lua
+msgid "Your AFK status is now disabled."
+msgstr "你的 AFK 狀態現已停用。"
+
+#: afk.lua
+msgid "Usage: /afk on [message] | /afk off"
+msgstr "用法：/afk on [訊息] | /afk off"
+
+#: afk.lua
+msgid "Hello, @1! @2 is away from the keyboard right now. This is an automated message."
+msgstr "你好，@1！@2 目前不在鍵盤旁。這是一則自動訊息。"
+
+#: afk.lua
+msgid "I am away from the keyboard right now. This is an automated message."
+msgstr "我目前不在鍵盤旁。這是一則自動訊息。"
+

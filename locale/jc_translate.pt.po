@@ -184,3 +184,28 @@ msgstr "Árabe"
 #: init.lua
 msgid "Hungarian"
 msgstr "Húngaro"
+
+#: afk.lua
+msgid "Enable or disable AFK status."
+msgstr "Ativar ou desativar o estado AFK."
+
+#: afk.lua
+msgid "Your AFK status is now enabled."
+msgstr "O seu estado AFK está agora ativado."
+
+#: afk.lua
+msgid "Your AFK status is now disabled."
+msgstr "O seu estado AFK está agora desativado."
+
+#: afk.lua
+msgid "Usage: /afk on [message] | /afk off"
+msgstr "Utilização: /afk on [mensagem] | /afk off"
+
+#: afk.lua
+msgid "Hello, @1! @2 is away from the keyboard right now. This is an automated message."
+msgstr "Olá, @1! @2 não está junto ao teclado neste momento. Esta é uma mensagem automática."
+
+#: afk.lua
+msgid "I am away from the keyboard right now. This is an automated message."
+msgstr "Não estou junto ao teclado neste momento. Esta é uma mensagem automática."
+

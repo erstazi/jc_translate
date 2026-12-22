@@ -184,3 +184,29 @@ msgstr "Arapça"
 #: init.lua
 msgid "Hungarian"
 msgstr "Macarca"
+
+#: afk.lua
+msgid "Enable or disable AFK status."
+msgstr "AFK durumunu etkinleştir veya devre dışı bırak."
+
+#: afk.lua
+msgid "Your AFK status is now enabled."
+msgstr "AFK durumun artık etkin."
+
+#: afk.lua
+msgid "Your AFK status is now disabled."
+msgstr "AFK durumun artık devre dışı."
+
+#: afk.lua
+msgid "Usage: /afk on [message] | /afk off"
+msgstr "Kullanım: /afk on [mesaj] | /afk off"
+
+#: afk.lua
+msgid "Hello, @1! @2 is away from the keyboard right now. This is an automated message."
+msgstr "Merhaba, @1! @2 şu anda klavyenin başında değil. Bu otomatik bir mesajdır."
+
+#: afk.lua
+msgid "I am away from the keyboard right now. This is an automated message."
+msgstr "Şu anda klavyenin başında değilim. Bu otomatik bir mesajdır."
+
+
