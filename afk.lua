@@ -64,11 +64,13 @@ local function send_afk_message(recipient_name, afk_name, message, source_langua
     if greeting then
       standard_message = S("Hello, @1! I am away from the keyboard right now. This is an automated message.", recipient_name)
     else
-      standard_message = S("I am away from the keyboard right now. This is an automated message.")
+      standard_message = recipient_name .. ": " .. S("I am away from the keyboard right now. This is an automated message.")
     end
 
     local function send_output(output)
       local prefix = jc_translate.get_chat_prefix and jc_translate.get_chat_prefix(afk_name) or ""
+      local prefix_text = jc_translate.get_chat_prefix_text and jc_translate.get_chat_prefix_text(afk_name) or ""
+      core.log("action", "AFK Message: " .. prefix_text .. "<" .. afk_name .. "> " .. output)
       core.chat_send_player(recipient_name, prefix .. "<" .. afk_name .. "> " .. output)
     end
 

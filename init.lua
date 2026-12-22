@@ -550,6 +550,8 @@ local function get_chat_prefix_text(name)
   return ""
 end
 
+jc_translate.get_chat_prefix_text = get_chat_prefix_text
+
 ----------------------------------------------------------------
 -- Color code the chat prefix from the chat prefix text
 ----------------------------------------------------------------
@@ -669,67 +671,6 @@ end
 ----------------------------------------------------------------
 -- Translate the text (the meat of it)
 ----------------------------------------------------------------
---[[
-local function translate_text(text, source_language, target_language, callback)
-  if source_language == target_language then
-    callback(text)
-    return
-  end
-
-  local protected_text = protect_urls_and_usernames(text)
-
-  if not API_KEY or API_KEY == "" then
-    callback(nil, "API key is not configured")
-    return
-  end
-
-  local source = get_api_language(source_language)
-  local target = get_api_language(target_language)
-
-  local request_data = core.write_json({
-    q = protected_text,
-    source = source,
-    target = target,
-    format = "html",
-    api_key = API_KEY,
-  })
-
-  http.fetch({
-    url = API_URL,
-    method = "POST",
-    data = request_data,
-    timeout = HTTP_TIMEOUT,
-    extra_headers = {
-      "Content-Type: application/json",
-      "Accept: application/json",
-    },
-    user_agent = mod_version,
-  }, function(result)
-
-    if not result.succeeded then
-      callback(nil, "HTTP request failed")
-      return
-    end
-
-    if result.code ~= 200 then
-      callback(nil, "HTTP " .. tostring(result.code))
-      return
-    end
-
-    local data = core.parse_json(result.data)
-
-    if not data or not data.translatedText then
-      callback(nil, "Invalid LibreTranslate response")
-      return
-    end
-
-    local restored = remove_translate_no_spans(data.translatedText)
-
-    callback(restored)
-  end)
-end
-]]
-
 local function translate_text(text, source_language, target_language, callback)
   if source_language ~= "auto" and source_language == target_language then
     callback(text)
