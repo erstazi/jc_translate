@@ -90,9 +90,9 @@ local function send_afk_message(afk_name, message, source_language, greeting_nam
       end
 
       local output = clean_message(standard_message)
-      custom_message = clean_message(custom_message)
 
       if custom_message ~= "" then
+        custom_message = clean_message(custom_message)
         output = output .. " " .. custom_message
       end
 
