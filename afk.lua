@@ -7,9 +7,11 @@ local function clean_message(message)
 end
 
 local COOLDOWN = 60
-local afk_players = core.deserialize(storage:get_string("afk_players"))
-if type(afk_players) ~= "table" then afk_players = {} end
+local afk_players = {}
 local mention_cooldowns = {}
+
+-- Clear AFK statuses after a server restart.
+storage:set_string("afk_players", core.serialize(afk_players))
 
 local function save_players()
   storage:set_string("afk_players", core.serialize(afk_players))
