@@ -2,6 +2,10 @@
 local S = core.get_translator(core.get_current_modname())
 local storage = core.get_mod_storage()
 
+local function clean_message(message)
+  return (message or ""):gsub("[\r\n]+", " "):gsub("%s+", " "):trim()
+end
+
 local COOLDOWN = 60
 local afk_players = core.deserialize(storage:get_string("afk_players"))
 if type(afk_players) ~= "table" then afk_players = {} end
@@ -85,7 +89,8 @@ local function send_afk_message(afk_name, message, source_language, greeting_nam
         standard_message = recipient_name .. ": " .. S("I am away from the keyboard right now. This is an automated message.")
       end
 
-      local output = standard_message
+      local output = clean_message(standard_message)
+      custom_message = clean_message(custom_message)
 
       if custom_message ~= "" then
         output = output .. " " .. custom_message
